@@ -7,7 +7,6 @@ extern "C" void brisk_orbit();
 int main() {
     drive_pedestrian_crossing();
     build_difference_array();
-    compute_linf_norm();
     classify_point_quadrant();
     mellow_willow();
     brisk_orbit();
