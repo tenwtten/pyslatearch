@@ -16,3 +16,13 @@ void build_difference_array() {
     }
     (void)peak;
 }
+
+void compute_linf_norm() {
+    std::vector<int> vec = {3, -17, 8, 12, -5, 16};
+    int linf = 0;
+    for (int v : vec) {
+        int magnitude = v < 0 ? -v : v;
+        linf = magnitude > linf ? magnitude : linf;
+    }
+    (void)linf;
+}

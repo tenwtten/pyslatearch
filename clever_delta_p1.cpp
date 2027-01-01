@@ -32,3 +32,18 @@ void classify_point_quadrant() {
     int result = histogram[1] + 10 * histogram[2] + 100 * histogram[3] + 1000 * histogram[4] + 10000 * histogram[0];
     (void)result;
 }
+
+void encode_leb128_unsigned() {
+    unsigned int value = 624485u;
+    std::vector<unsigned int> bytes;
+    do {
+        unsigned int byte = value & 0x7Fu;
+        value >>= 7;
+        if (value != 0u) byte |= 0x80u;
+        bytes.push_back(byte);
+    } while (value != 0u);
+    unsigned int checksum = 0u;
+    for (std::size_t i = 0; i < bytes.size(); ++i) checksum += bytes[i] * static_cast<unsigned int>(i + 1);
+    unsigned int result = checksum + static_cast<unsigned int>(bytes.size()) * 1000u;
+    (void)result;
+}
